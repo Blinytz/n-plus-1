@@ -1,6 +1,6 @@
 /* VERSION change à chaque envoi (outils/version.sh) */
-const VERSION='e54953f741',CACHE='nplus1-'+VERSION;
-const F=['./','index.html','manifest.webmanifest','noms.js','actifs.js','batis.js','icones.js','carte.js','moteur.js','nego.js','idees.js','decisions.js','situations.js','ecrans.js','pwa.js','lib/three.min.js','lib/manrope.woff2','lib/manrope-ext.woff2','icones/192.png','icones/512.png','icones/180.png'];
+const VERSION='9040674c88',CACHE='nplus1-'+VERSION;
+const F=['./','index.html','manifest.webmanifest','noms.js','actifs.js','batis.js','icones.js','carte.js','moteur.js','nego.js','gens.js','idees.js','decisions.js','situations.js','ecrans.js','pwa.js','lib/three.min.js','lib/manrope.woff2','lib/manrope-ext.woff2','icones/192.png','icones/512.png','icones/180.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(L=>Promise.all(L.filter(k=>k.startsWith('nplus1-')&&k!=CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('message',e=>{if(e.data=='activer')self.skipWaiting()});
